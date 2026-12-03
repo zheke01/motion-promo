@@ -4,9 +4,10 @@ from math import pi, sin
 
 from PIL import Image, ImageDraw, ImageEnhance
 
+from motion_palette import ACCENT, DARK, INK, TINT, WARM, WHITE
 from reference_intro import duo
 from reference_look import (
-    DARK, GRAY, H, INK, LIME, WHITE, W, background, bounds, camera, clamp,
+    H, W, background, bounds, camera,
     crop_photo, ease, inset, mix, out, paper, plate, rounded, spark, write,
 )
 
@@ -34,15 +35,15 @@ def shutter(f):
         frame.paste(incoming.crop((0,start,W,end)),(0,start))
         if p<1:
             line=end-1 if n%2==0 else start
-            ImageDraw.Draw(frame).line((0,line,W,line),fill="#f0f4e1",width=2)
+            ImageDraw.Draw(frame).line((0,line,W,line),fill="#f9efe6",width=2)
     return frame
 
 
 def role(draw, x, y, title, detail, w):
-    rounded(draw,(x,y,x+w,y+62),"#151e1e",7,outline="#4a5952")
-    rounded(draw,(x+9,y+9,x+12,y+53),LIME,2)
+    rounded(draw,(x,y,x+w,y+62),"#20233a",7,outline="#616b9c")
+    rounded(draw,(x+9,y+9,x+12,y+53),TINT,2)
     write(draw,x+21,y+11,title,15,WHITE)
-    write(draw,x+21,y+33,detail,10,"#a8b7af",style="Regular")
+    write(draw,x+21,y+33,detail,10,"#bac0de",style="Regular")
 
 
 def studio_wide(f, reprise=False):
@@ -62,7 +63,7 @@ def studio_wide(f, reprise=False):
 def broll_cards(f):
     frame=background(True).copy()
     draw=ImageDraw.Draw(frame)
-    bounds(draw,(47,263,493,727),"#4a6058",9)
+    bounds(draw,(47,263,493,727),"#59638f",9)
     width,height=428,178
     for i,(key,label,sub) in enumerate((
         ("hero","ВИЗУАЛ","ОБЩИЙ ПЛАН"),
@@ -78,15 +79,15 @@ def broll_cards(f):
         texture=crop_photo(key,width,height,.54)
         inset(frame,texture,x,y,11)
         draw=ImageDraw.Draw(frame)
-        rounded(draw,(x,y,x+width-1,y+height-1),None,11,outline="#657c70",width=2)
-        rounded(draw,(x+8,y+height-29,x+width-8,y+height-7),"#192120",5)
+        rounded(draw,(x,y,x+width-1,y+height-1),None,11,outline="#7583b3",width=2)
+        rounded(draw,(x+8,y+height-29,x+width-8,y+height-7),"#252a44",5)
         if local>11:
-            write(draw,x+18,y+height-25,label,11,LIME)
+            write(draw,x+18,y+height-25,label,11,TINT)
             write(draw,x+width-18,y+height-25,sub,9,WHITE,anchor="ra")
         if local<16 and i==1:
             cover=round((width-14)*(1-p))
             if cover>3:
-                rounded(draw,(x+7,y+7,x+7+cover,y+height-7),LIME,7)
+                rounded(draw,(x+7,y+7,x+7+cover,y+height-7),WARM,7)
     return frame
 
 
@@ -98,37 +99,37 @@ def side(f, second=False):
 def edit_monitor(f):
     frame=background(True).copy()
     draw=ImageDraw.Draw(frame)
-    rounded(draw,(47,252,493,704),"#171f21",11,outline="#61726b")
-    rounded(draw,(47,252,493,294),"#283733",10)
+    rounded(draw,(47,252,493,704),"#232943",11,outline="#646b97")
+    rounded(draw,(47,252,493,294),"#383f64",10)
     write(draw,67,264,"МОНТАЖ И ЦВЕТ",13,WHITE)
-    write(draw,474,267,"DaVinci Resolve",9,"#c0cec4",anchor="ra")
+    write(draw,474,267,"DaVinci Resolve",9,"#c5c9e4",anchor="ra")
     inset(frame,crop_photo("hero",248,143,.52),66,310,6)
     draw=ImageDraw.Draw(frame)
-    for n,(x,c) in enumerate(((354,"#a17d76"),(405,"#8aab8e"),(455,"#748fac"))):
+    for n,(x,c) in enumerate(((354,"#dc987f"),(405,"#a9a6df"),(455,"#809de7"))):
         cy=375
         draw.ellipse((x-18,cy-18,x+18,cy+18),outline=c,width=2)
         dx=7*sin(.09*f+n*2)
         draw.ellipse((x+dx-2,cy-2,x+dx+2,cy+2),fill=c)
-        draw.line((x-13,cy,x+13,cy),fill="#52645a")
+        draw.line((x-13,cy,x+13,cy),fill="#59648a")
     p=out(f/45)
     widths=((104,76,126,74),(163,95,126),(243,143))
     for n,row in enumerate(widths):
         x=67
         y=478+ n*46
         for j,w in enumerate(row):
-            shade=("#526e64","#425b56","#3b5352")[(n+j)%3]
+            shade=("#5268a2","#524d89","#3e5076")[(n+j)%3]
             rounded(draw,(x,y,x+w,y+29),shade,4)
             if n==2:
                 for a in range(4,w-3,4):
                     m=2+int(9*abs(sin((a+f)/11)))
-                    draw.line((x+a,y+15-m,x+a,y+15+m),fill="#95b0a5")
+                    draw.line((x+a,y+15-m,x+a,y+15+m),fill="#9cb1da")
             elif w>97:
                 streaks=(x+12,y+12,x+min(w-8,60),y+12)
-                draw.line(streaks,fill="#9caf9f",width=1)
+                draw.line(streaks,fill="#a7add5",width=1)
             x+=w+6
     play_x=round(mix(75,451,p))
-    draw.line((play_x,467,play_x,615),fill=LIME,width=2)
-    draw.ellipse((play_x-4,463,play_x+4,471),fill=LIME)
+    draw.line((play_x,467,play_x,615),fill=TINT,width=2)
+    draw.ellipse((play_x-4,463,play_x+4,471),fill=TINT)
     return frame
 
 
@@ -154,12 +155,12 @@ def studio_finish(f):
     if split>1:
         frame.paste(flat_product().crop((0,0,split,H)),(0,0))
         draw=ImageDraw.Draw(frame)
-        draw.line((split,208,split,728),fill=LIME,width=2)
+        draw.line((split,208,split,728),fill=TINT,width=2)
         spark(draw,split,481,8)
         if f<56:
-            rounded(draw,(42,746,87,771),"#14201e",5)
+            rounded(draw,(42,746,87,771),"#23263c",5)
             write(draw,64,758,"ДО",11,WHITE,anchor="mm")
-            rounded(draw,(454,746,508,771),LIME,5)
+            rounded(draw,(454,746,508,771),WARM,5)
             write(draw,481,758,"ПОСЛЕ",11,anchor="mm")
     return frame
 
@@ -173,8 +174,8 @@ def cta(f):
         frame.paste(prev.crop((0,0,W,y)),(0,0))
         return frame
     x=round(mix(270,416,out((f-15)/30)))
-    draw.line((123,538,x,538),fill="#809279",width=1)
-    draw.ellipse((x-5,533,x+5,543),fill=LIME)
+    draw.line((123,538,x,538),fill="#7d85b3",width=1)
+    draw.ellipse((x-5,533,x+5,543),fill=ACCENT)
     if f>23:
         y=8*(1-out((f-23)/23))
         write(draw,270,438+y,"ОБСУДИМ",47,INK,anchor="mm",style="BoldItalic")
@@ -182,7 +183,7 @@ def cta(f):
     if f>51:
         q=out((f-51)/20)
         width=220*q
-        rounded(draw,(270-width/2,560,270+width/2,607),LIME,7)
+        rounded(draw,(270-width/2,560,270+width/2,607),WARM,7)
         if q>=.75:
             write(draw,270,581,"@ваш_контакт",23,INK,anchor="mm")
     return frame

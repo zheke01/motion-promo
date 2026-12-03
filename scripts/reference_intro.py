@@ -5,9 +5,10 @@ from random import Random
 
 from PIL import Image, ImageDraw
 
+from motion_palette import ACCENT, INK, PAPER, TINT, WARM, WHITE
 from reference_look import (
-    BICUBIC, GRAY, H, INK, LIME, PALE, WHITE, W, background, blur_bands,
-    bounds, clamp, crop_photo, ease, mix, out, paper, rounded, spark, streak, write,
+    W, background, blur_bands, bounds, clamp, crop_photo, ease, mix, out, paper,
+    rounded, spark, write,
 )
 
 
@@ -22,14 +23,14 @@ def radial(f):
         c, s = cos(angle), sin(angle)
         start = (12 + 38*(i % 5)) * (.10 + 1.38*speed)
         end = start + (18 + (91 if i % 4 == 0 else 16)) * (speed + .06)
-        shade = "#cad4b5" if i % 5 == 0 else ("#aeb7a9" if i % 3 else "#949e93")
+        shade = "#bac5f1" if i % 5 == 0 else ("#b1b0c9" if i % 3 else "#8188b7")
         draw.line((center_x+c*start, center_y+s*start, center_x+c*end, center_y+s*end),
                   fill=shade, width=1 + (int(6*speed) if i % 5 == 0 else 0))
     r = 5 + 3 * sin(pi*p)
-    draw.ellipse((center_x-r, center_y-r, center_x+r, center_y+r), fill=LIME)
+    draw.ellipse((center_x-r, center_y-r, center_x+r, center_y+r), fill=ACCENT)
     if f > 19:
         write(draw, 270, 432, "ИДЕЯ В ДВИЖЕНИИ", 12, INK, anchor="mm")
-        draw.arc((254,460,286,492), -90, -90 + 360*ease((f-19)/52), fill="#81906f", width=1)
+        draw.arc((254,460,286,492), -90, -90 + 360*ease((f-19)/52), fill="#6d78ae", width=1)
     return blur_bands(frame, (302,657))
 
 
@@ -43,19 +44,19 @@ def scale(f):
     y = 507
     begin = round(mix(77, x-3, collapse))
     if f < 79:
-        draw.line((77,y,450,y), fill="#b9c5b2", width=2)
+        draw.line((77,y,450,y), fill="#b0b5da", width=2)
         for n in range(0,21):
             tick = round(77 + n*373/20)
-            draw.line((tick,y+9,tick,y+(18 if n%5==0 else 13)), fill="#9fac98")
+            draw.line((tick,y+9,tick,y+(18 if n%5==0 else 13)), fill="#8e94bf")
             if n % 5 == 0:
-                write(draw,tick,y+28,str(n*5),8,"#6e796b",anchor="mm")
-        write(draw,77,402,"ПРОЕКТ",14,"#788575")
-    draw.line((begin,y,x,y), fill=LIME, width=8)
-    draw.ellipse((x-9,y-9,x+9,y+9),fill=LIME)
+                write(draw,tick,y+28,str(n*5),8,"#575c85",anchor="mm")
+        write(draw,77,402,"ПРОЕКТ",14,"#59628e")
+    draw.line((begin,y,x,y), fill=ACCENT, width=8)
+    draw.ellipse((x-9,y-9,x+9,y+9),fill=ACCENT)
     if 7 <= f < 81:
         position = min(371, max(75, x - 25))
         value = f"{min(100, round(100*prog)):02d}%"
-        rounded(draw, (position,422,position+87,463), LIME, 5)
+        rounded(draw, (position,422,position+87,463), WARM, 5)
         write(draw, position+43, 441, value, 27, anchor="mm", style="BoldItalic")
     return blur_bands(frame, (306,650))
 
@@ -75,13 +76,13 @@ def odometer(f):
     if dy > 1:
         write(d,91,129-dy,str(i+1),103,anchor="mm",style="BoldItalic")
     frame.paste(digits,(108,413),digits)
-    draw.line((293,411,293,550),fill="#aeb9a9")
+    draw.line((293,411,293,550),fill="#a6accf")
     label_y=455 + 26*(1-ease((f-26)/14))
     for i,value in enumerate(("РЕЖИССУРА","ЧЕЛОВЕКА","МОНТАЖ")):
         y=label_y + i*27
         if i==1 and f>=39:
-            rounded(draw,(310,y-10,457,y+11),LIME,4)
-        write(draw,321,y,value,15,INK if i==1 else "#a5aea2",anchor="lm",style="BoldItalic")
+            rounded(draw,(310,y-10,457,y+11),TINT,4)
+        write(draw,321,y,value,15,INK if i==1 else "#777da1",anchor="lm",style="BoldItalic")
     return blur_bands(frame, (307,650))
 
 
@@ -93,7 +94,7 @@ def gallery_tile(n, size):
         focus = .42 if n%2 else .58
         tile = crop_photo(key,width,height,focus).copy()
     else:
-        colors=("#b4c5af","#192f31","#deded0","#b0a6b2")
+        colors=("#b9c5fc","#293651","#f6c6b5","#a5a3c0")
         tile=Image.new("RGB",size,colors[n%len(colors)])
         d=ImageDraw.Draw(tile)
         d.ellipse((.2*width,-height/6, .8*width,1.18*height),outline=WHITE,width=2)
@@ -119,10 +120,10 @@ def gallery(f):
         if y+th < 290 or y > 662:
             continue
         if tile==4:
-            tex=Image.new("RGB",(tw,th),WHITE)
+            tex=Image.new("RGB",(tw,th),PAPER)
             td=ImageDraw.Draw(tex)
             write(td,tw*.46,th*.5,"02",max(16,th//2),anchor="rm",style="BoldItalic")
-            rounded(td,(tw*.49,th*.39,tw*.94,th*.62),LIME,4)
+            rounded(td,(tw*.49,th*.39,tw*.94,th*.62),TINT,4)
             write(td,tw*.72,th*.50,"ЧЕЛОВЕКА",max(7,th//11),anchor="mm",style="BoldItalic")
         else:
             tex=gallery_tile(tile,(tw,th))
@@ -131,7 +132,7 @@ def gallery(f):
         cover=round(mix(647,324,ease((f-45)/22)))
         frame.paste(background().crop((0,cover,W,650)),(0,cover))
     draw=ImageDraw.Draw(frame)
-    bounds(draw,(38,307,502,648),"#a8b4a3",9)
+    bounds(draw,(38,307,502,648),"#999fc7",9)
     return blur_bands(frame, (310,649))
 
 
@@ -147,15 +148,15 @@ def clock(f):
     draw.arc((x-ri,y-ri,x+ri,y+ri),turn-278,turn,fill=WHITE,width=2)
     for n in range(12):
         ang=n*pi/6
-        draw.line((x+cos(ang)*r*.61,y+sin(ang)*r*.61,x+cos(ang)*r*.67,y+sin(ang)*r*.67), fill="#a8b4a6")
+        draw.line((x+cos(ang)*r*.61,y+sin(ang)*r*.61,x+cos(ang)*r*.67,y+sin(ang)*r*.67), fill="#a9afd0")
     hand=(turn*pi/180)
     draw.line((x, y, x+cos(hand)*ri*.70, y+sin(hand)*ri*.70),fill=WHITE,width=3)
-    draw.ellipse((x-2,y-2,x+2,y+2),fill=LIME)
+    draw.ellipse((x-2,y-2,x+2,y+2),fill=ACCENT)
     if f>=58:
         q=(r+2)*out((f-58)/13)
-        draw.ellipse((x-q,y-q,x+q,y+q),fill=LIME,outline="#8da34b")
+        draw.ellipse((x-q,y-q,x+q,y+q),fill=WARM,outline="#c86b59")
     if 12 <= f < 68:
-        write(draw,x,560,"ОТ ИДЕИ К РЕЗУЛЬТАТУ",9,"#69776a",anchor="mm")
+        write(draw,x,560,"ОТ ИДЕИ К РЕЗУЛЬТАТУ",9,"#5f628a",anchor="mm")
     return blur_bands(frame, (309,649))
 
 
@@ -165,11 +166,11 @@ def cursor(f):
     draw=ImageDraw.Draw(frame)
     x=mix(272,178,ease((f-13)/64))
     y=mix(448,568,ease((f-15)/63))
-    write(draw,270,412,"ДЕЛАЕМ ПОД ВАШУ ЗАДАЧУ",11,"#586659",anchor="mm")
+    write(draw,270,412,"ДЕЛАЕМ ПОД ВАШУ ЗАДАЧУ",11,"#535782",anchor="mm")
     box=(92,437,448,495)
     if f>10:
-        bounds(draw,box,"#91a08d",9)
-        draw.rectangle(box,outline="#bac4b4")
+        bounds(draw,box,"#8892bd",9)
+        draw.rectangle(box,outline="#b5bbdf")
     line_1="ВИДЕО ПОД"
     line_2="КЛЮЧ"
     one=int(len(line_1)*ease((f-13)/24))
@@ -178,14 +179,14 @@ def cursor(f):
     write(draw,270,541,line_2[:two],52,anchor="ms",style="BoldItalic")
     path=((x,y),(x+5,y+24),(x+10,y+17),(x+17,y+27),(x+22,y+24),(x+15,y+14),(x+26,y+12))
     if f>=6:
-        draw.polygon(path,fill=LIME,outline=INK)
+        draw.polygon(path,fill=TINT,outline=ACCENT)
     for n,(ax,ay) in enumerate(((79,536),(470,410),(421,560))):
         flare=clamp((f-19-n*3)/13)*clamp((89-f)/16)
         if flare:
             spark(draw,ax,ay,(12 if n<2 else 6)*flare)
     if f>=88:
         xf=round(mix(-150,W+170,ease((f-88)/7)))
-        for width,col in ((74,"#e5fa9e"),(38,"#def849"),(15,LIME)):
+        for width,col in ((74,"#f6dcd3"),(38,"#fabaac"),(15,WARM)):
             draw.polygon(((xf-width,307),(xf+width,323),(xf+width+96,650),(xf-width+96,650)),fill=col)
     return blur_bands(frame, (306,650))
 
@@ -202,7 +203,7 @@ def duo(f):
     draw=ImageDraw.Draw(frame)
     head=("КОНЦЕПЦИЯ  +  ПОСТПРОДАКШН" if f>=36 else "КОНЦЕПЦИЯ"[:max(0,(f-6)//2)])
     write(draw,270,398,head,12,anchor="mm")
-    bounds(draw,(87,425,453,547),"#a5b39f",7)
+    bounds(draw,(87,425,453,547),"#adb1d4",7)
     if f>=19:
         dy=17*(1-out((f-19)/20))
         write(draw,270,469+dy,"ОДНА",46,anchor="mm",style="BoldItalic")
@@ -216,7 +217,7 @@ def duo(f):
             if q<=0:
                 continue
             width=(70 if x<200 else 124)*q
-            rounded(draw,(x-width/2,568,x+width/2,592),LIME,5)
+            rounded(draw,(x-width/2,568,x+width/2,592),TINT if x < 200 else WARM,5)
             if q>=.7:
                 write(draw,x,580,label,11,anchor="mm")
     if 33<f<105:

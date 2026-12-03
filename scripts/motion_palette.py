@@ -1,0 +1,10 @@
+"""Shared colors for the motion graphics and editable overlay exports."""
+
+PAPER = "#f4eee8"
+INK = "#23243f"
+WHITE = "#fff9f2"
+DARK = "#202644"
+PALE = "#c6c5d9"
+ACCENT = "#3658d4"
+TINT = "#bbc7ff"
+WARM = "#ffb29a"

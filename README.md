@@ -7,7 +7,25 @@
 - [Карта проекта на 1 800 кадров с текстом озвучки](timeline.json)
 - [Покадровый разбор референса](reference/reference-35s-breakdown.md)
 
-## Версия по референсу
+## Blocking cut
+
+- [Watch the 30-second blocking cut](preview/motion-promo-blocking-cut.mp4)
+- [View the 16 edited beats](preview/blocking-cut-contact.png)
+- [Clean studio plates and Blender scene](fragments/04-studio/blocking)
+- [Clean product plates and Blender scene](fragments/03-visual/blocking)
+- [Timing and plate references](timeline-blocking-cut.json)
+
+The motion graphics use cobalt, periwinkle, and peach on a warm off-white background. The studio and product use plain gray primitive geometry for camera and staging. The four studio angles and two product angles are exported separately as clean 720×1280 PNGs. Use those as generation inputs and keep the colored graphics as edit layers.
+
+To rebuild the current version, use Blender, Python with Pillow and NumPy, Inkscape, and FFmpeg.
+
+```sh
+blender -b --factory-startup -t 6 --python-exit-code 1 -P scripts/build_blocking_plates.py
+python scripts/build_vectors.py
+python scripts/render_reference_cut.py
+```
+
+## Предыдущая версия по референсу
 
 - [Смотреть 30-секундный монтаж](preview/motion-promo-reference-cut.mp4)
 - [Кадры шестнадцати монтажных блоков](preview/reference-cut-contact.png)
@@ -21,7 +39,7 @@
 
 Для оценки крупности и света использованы четыре сгенерированных фото двух условных участников. В черновике камера движется внутри этих изображений, а смены ракурсов заданы монтажом. Для финала снимите живые планы A, B и C и подставьте свою озвучку и контакт. Черновой таймлайн заменяется захватом DaVinci. В [предыдущем аниматике](preview/motion-promo-blockout.mp4) остаётся простой блокинг.
 
-Пересборка этой версии требует Pillow, NumPy и FFmpeg. Рабочая геометрия кадров имеет размер 540×960, выходной MP4 масштабируется до 1080×1920. Рендер можно запустить через `python scripts/render_reference_cut.py`. Сцена Blender пересобирается через `blender -b --factory-startup --python-exit-code 1 -P scripts/build_studio_rig.py`.
+Пересборка этой версии требует Pillow, NumPy и FFmpeg. Рабочая геометрия кадров имеет размер 540×960, выходной MP4 масштабируется до 1080×1920. Рендер этой версии сохранён по ссылке выше. Сцена Blender пересобирается через `blender -b --factory-startup --python-exit-code 1 -P scripts/build_studio_rig.py`.
 
 ## Исходники
 

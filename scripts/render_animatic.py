@@ -7,6 +7,8 @@ from subprocess import Popen
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
 
+from motion_palette import DARK, INK, PAPER as IVORY, TINT, WHITE
+
 
 ROOT = Path(__file__).resolve().parent.parent
 FRAGMENTS = ROOT / "fragments"
@@ -14,11 +16,6 @@ OUT = ROOT / "preview"
 SPEC = json.loads((ROOT / "timeline.json").read_text(encoding="utf-8"))
 W, H = SPEC["width"] // 2, SPEC["height"] // 2
 FPS = SPEC["fps"]
-IVORY = "#eeefe9"
-LIME = "#d9f626"
-INK = "#172522"
-DARK = "#15211f"
-WHITE = "#f1f4ef"
 FONT_DIR = Path(os.environ.get("MOTION_FONT_DIR", "/usr/share/fonts/truetype/noto"))
 BICUBIC = Image.Resampling.BICUBIC
 LANCZOS = Image.Resampling.LANCZOS
@@ -96,7 +93,7 @@ def offer(t):
     draw = ImageDraw.Draw(frame)
     end = round(45 + 442 * smooth(t / .68))
     draw.line((45, 538, end, 538), fill=INK, width=2)
-    draw.ellipse((end - 11, 527, end + 11, 549), fill=LIME)
+    draw.ellipse((end - 11, 527, end + 11, 549), fill=TINT)
     if t > .16:
         edge = round(W * smooth((t - .16) / .76))
         clip_overlay(frame, layer("01-offer", "headline"), (0, 0, edge, H))
@@ -161,8 +158,8 @@ def studio(t):
     if t >= 255 / FPS:
         x = round(66 + 385 * smooth((t - 4.25) / 1.54))
         draw = ImageDraw.Draw(frame)
-        draw.line((x, 486, x, 596), fill=LIME, width=2)
-        draw.ellipse((x - 4, 483, x + 4, 491), fill=LIME)
+        draw.line((x, 486, x, 596), fill=TINT, width=2)
+        draw.ellipse((x - 4, 483, x + 4, 491), fill=TINT)
     return frame
 
 
@@ -180,8 +177,8 @@ def finish(t):
         if edge > 0:
             frame.paste(before_grade().crop((0, 0, edge, H)), (0, 0))
             dr = ImageDraw.Draw(frame)
-            dr.line((edge, 220, edge, 725), width=3, fill=LIME)
-            dr.ellipse((edge - 7, 473, edge + 7, 487), fill=LIME)
+            dr.line((edge, 220, edge, 725), width=3, fill=TINT)
+            dr.ellipse((edge - 7, 473, edge + 7, 487), fill=TINT)
             overlay(frame, layer("05-finish", "grade-labels"))
         return frame
     if t < 5.04:

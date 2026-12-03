@@ -9,11 +9,12 @@ from PIL import Image, ImageDraw
 
 import reference_edit as edit
 import reference_intro as intro
-from reference_look import FPS, H, INK, ROOT, W, write
+from motion_palette import INK, PAPER
+from reference_look import FPS, H, ROOT, W, write
 
 
 OUT = ROOT / "preview"
-TIMELINE = ROOT / "timeline-reference-cut.json"
+TIMELINE = ROOT / "timeline-blocking-cut.json"
 SPECS = json.loads(TIMELINE.read_text(encoding="utf-8"))
 RENDER = {
     "radial": intro.radial,
@@ -42,7 +43,7 @@ def draw_frame(shot, no):
 def save_board():
     size = (144, 256)
     border, gap = 21, 14
-    board = Image.new("RGB",(2*border+4*size[0]+3*gap,4*(size[1]+36)+69),"#eff1e9")
+    board = Image.new("RGB",(2*border+4*size[0]+3*gap,4*(size[1]+36)+69),PAPER)
     draw=ImageDraw.Draw(board)
     write(draw,border,21,"Видео под ключ",28)
     write(draw,board.width-border,31,"60 FPS",12,anchor="ra")
@@ -55,7 +56,7 @@ def save_board():
         frame=draw_frame(shot,sample).resize(size,Image.Resampling.LANCZOS)
         board.paste(frame,(x,y))
         write(draw,x,y+size[1]+5,f"{shot['in']/FPS:05.2f} · {shot['id']}",10,INK)
-    board.save(OUT / "reference-cut-contact.png",optimize=True)
+    board.save(OUT / "blocking-cut-contact.png",optimize=True)
 
 
 def score(path):
@@ -109,9 +110,9 @@ def clamp_array(values):
 
 
 def encode():
-    target=OUT/"motion-promo-reference-cut.mp4"
+    target=OUT/"motion-promo-blocking-cut.mp4"
     audio=ROOT/"fragments"/"reference-cut-fx.wav"
-    temp=OUT/".reference-cut.tmp.mp4"
+    temp=OUT/".blocking-cut.tmp.mp4"
     score(audio)
     command=[
         "ffmpeg","-hide_banner","-loglevel","error","-y","-f","rawvideo",

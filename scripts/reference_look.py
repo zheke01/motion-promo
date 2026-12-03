@@ -6,18 +6,14 @@ import os
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
+from motion_palette import ACCENT, INK, PALE
+
 
 ROOT = Path(__file__).resolve().parents[1]
 FRAGMENTS = ROOT / "fragments"
-STUDIO = FRAGMENTS / "04-studio" / "reference-cut"
+STUDIO = FRAGMENTS / "04-studio" / "blocking"
+PRODUCT = FRAGMENTS / "03-visual" / "blocking"
 W, H, FPS = 540, 960, 60
-LIME = "#d5fb2a"
-DARK = "#12191a"
-INK = "#191e1b"
-PAPER = "#ebede6"
-WHITE = "#f2f3ec"
-GRAY = "#8b9389"
-PALE = "#c8cfc0"
 BICUBIC = Image.Resampling.BICUBIC
 FONT_DIR = Path(os.environ.get("MOTION_FONT_DIR", "/usr/share/fonts/truetype/noto"))
 
@@ -58,7 +54,7 @@ def streak(draw, x, y, length, color, width=1):
     draw.line((x, y, x + length, y), fill=color, width=width)
 
 
-def spark(draw, x, y, radius, color=LIME):
+def spark(draw, x, y, radius, color=ACCENT):
     points = []
     for i in range(8):
         angle = i * pi/4
@@ -71,8 +67,8 @@ def spark(draw, x, y, radius, color=LIME):
 def background(dark=False):
     """Soft glassy vignette around the active horizontal center of the reference."""
     base = Image.new("RGB", (270, 480))
-    rgb = (22, 28, 29) if dark else (221, 225, 217)
-    amount = (17, 22, 20) if dark else (26, 25, 25)
+    rgb = (26, 30, 54) if dark else (226, 220, 223)
+    amount = (16, 17, 27) if dark else (24, 25, 21)
     base.putdata([
         tuple(round(c + a * max(0, 1-((x-135)/165)**2-((y-231)/211)**2)**2) for c,a in zip(rgb,amount))
         for y in range(480) for x in range(270)
@@ -83,14 +79,14 @@ def background(dark=False):
 def paper(phase, tag=""):
     frame = background().copy()
     draw = ImageDraw.Draw(frame)
-    bounds(draw, (38, 307, 502, 648), "#b6beb1", 11)
-    bounds(draw, (49, 319, 491, 636), "#d4dbce", 4)
-    write(draw, 51, 330, "ВИДЕО ПОД КЛЮЧ", 8, "#7b8479")
-    write(draw, 490, 330, tag, 8, "#687265", anchor="ra")
-    streak(draw, 48, 633, 66, "#b2bead")
-    streak(draw, 426, 633, 66, "#b2bead")
-    write(draw, 51, 604, "КОНЦЕПЦИЯ  /  ПОСТПРОДАКШН", 8, "#798476")
-    draw.rectangle((53, 322, 54 + 47 * clamp(phase), 324), fill=LIME)
+    bounds(draw, (38, 307, 502, 648), "#a5a8ca", 11)
+    bounds(draw, (49, 319, 491, 636), "#d4d3e1", 4)
+    write(draw, 51, 330, "ВИДЕО ПОД КЛЮЧ", 8, "#686d93")
+    write(draw, 490, 330, tag, 8, "#60638b", anchor="ra")
+    streak(draw, 48, 633, 66, "#acadd0")
+    streak(draw, 426, 633, 66, "#acadd0")
+    write(draw, 51, 604, "КОНЦЕПЦИЯ  /  ПОСТПРОДАКШН", 8, "#696c90")
+    draw.rectangle((53, 322, 54 + 47 * clamp(phase), 324), fill=ACCENT)
     return frame
 
 
@@ -107,15 +103,13 @@ def image_at(path):
 @lru_cache
 def plate(key):
     path = {
-        "hero": FRAGMENTS / "03-visual" / "hero.png",
-        "macro": FRAGMENTS / "03-visual" / "macro.png",
-        "studio-a": STUDIO / "camera-a.jpg",
-        "studio-b": STUDIO / "camera-b.jpg",
-        "studio-c": STUDIO / "camera-c.jpg",
-        "studio-b2": STUDIO / "camera-b2.jpg",
+        "hero": PRODUCT / "hero.png",
+        "macro": PRODUCT / "macro.png",
+        "studio-a": STUDIO / "camera-a.png",
+        "studio-b": STUDIO / "camera-b.png",
+        "studio-c": STUDIO / "camera-c.png",
+        "studio-b2": STUDIO / "camera-b2.png",
     }[key]
-    if key.startswith("studio-") and not path.is_file():
-        path = FRAGMENTS / "04-studio" / "studio-proxy.png"
     return ImageOps.fit(image_at(path), (W,H), method=BICUBIC)
 
 

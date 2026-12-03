@@ -1,0 +1,135 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "frames": 1800,
+  "shots": [
+    {
+      "id": "radial",
+      "in": 0,
+      "out": 72,
+      "camera": "Forward radial approach into center anchor"
+    },
+    {
+      "id": "scale",
+      "in": 72,
+      "out": 159,
+      "camera": "Head-on scale with minimal drift"
+    },
+    {
+      "id": "odometer",
+      "in": 159,
+      "out": 242,
+      "camera": "Static composition and independent glyph motion"
+    },
+    {
+      "id": "gallery",
+      "in": 242,
+      "out": 310,
+      "camera": "Pull back from odometer tile and slide the grid up"
+    },
+    {
+      "id": "clock",
+      "in": 310,
+      "out": 398,
+      "camera": "Head-on dial, radial fill and scale to point"
+    },
+    {
+      "id": "cursor",
+      "in": 398,
+      "out": 494,
+      "camera": "Hold text field, close on a lime wipe"
+    },
+    {
+      "id": "duo",
+      "in": 494,
+      "out": 648,
+      "camera": "Staggered titles on single graphic plane"
+    },
+    {
+      "id": "shutter",
+      "in": 648,
+      "out": 660,
+      "camera": "Open several horizontal strips onto Studio A",
+      "plate": "camera-a.png",
+      "overlay": "Multi-strip opening"
+    },
+    {
+      "id": "studio-wide",
+      "in": 660,
+      "out": 768,
+      "camera": "A, frontal two-shot at eye level",
+      "plate": "camera-a.png"
+    },
+    {
+      "id": "broll-cards",
+      "in": 768,
+      "out": 900,
+      "camera": "Dark ground with two independent inserts and push-ins",
+      "plates": [
+        "../../03-visual/blocking/hero.png",
+        "../../03-visual/blocking/macro.png"
+      ],
+      "insert_in": [
+        775,
+        793
+      ]
+    },
+    {
+      "id": "studio-wide-b",
+      "in": 900,
+      "out": 1044,
+      "camera": "A, return to frontal two-shot",
+      "plate": "camera-a.png",
+      "role_in": [
+        913,
+        922
+      ]
+    },
+    {
+      "id": "studio-side",
+      "in": 1044,
+      "out": 1134,
+      "camera": "B, tight three-quarter angle, first person",
+      "plate": "camera-b.png"
+    },
+    {
+      "id": "studio-medium",
+      "in": 1134,
+      "out": 1260,
+      "camera": "C, medium at desk, second person with editing insert",
+      "plate": "camera-c.png",
+      "editor_insert_in": 1204
+    },
+    {
+      "id": "studio-side-b",
+      "in": 1260,
+      "out": 1450,
+      "camera": "B, tight three-quarter angle, second person",
+      "plate": "camera-b2.png"
+    },
+    {
+      "id": "studio-finish",
+      "in": 1450,
+      "out": 1560,
+      "camera": "C, then match on the frame into the color comparison",
+      "plate": "camera-c.png",
+      "color_comparison_in": 1478
+    },
+    {
+      "id": "cta",
+      "in": 1560,
+      "out": 1800,
+      "camera": "Head-on graphic end card and settled type"
+    }
+  ],
+  "reference_evidence": {
+    "source": "https://youtu.be/aI3GJhX8rQs",
+    "observed_seconds": [
+      1.26,
+      33.18
+    ],
+    "observed_fps": 30
+  },
+  "plates_root": "fragments/04-studio/blocking"
+}

@@ -4,3 +4,4 @@ __pycache__/
 local-footage/
 preview/.animatic.tmp.mp4
 preview/.reference-cut.tmp.mp4
+preview/.blocking-cut.tmp.mp4
