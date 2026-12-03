@@ -1,0 +1,96 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "frames": 1800,
+  "frame_index": "zero-based, end exclusive",
+  "shots": [
+    {
+      "id": "01-offer",
+      "in": 0,
+      "out": 180,
+      "assets": [
+        "headline.svg",
+        "signal-marker.svg",
+        "headline.png",
+        "signal-marker.png"
+      ],
+      "voiceover_ru": "Мы вдвоём делаем видео под ключ."
+    },
+    {
+      "id": "02-idea",
+      "in": 180,
+      "out": 480,
+      "assets": [
+        "sketch-cards.svg",
+        "sketch-cards.png",
+        "cursor.svg",
+        "cursor.png"
+      ],
+      "voiceover_ru": "Я отвечаю за концепцию и пишу сценарий с Claude."
+    },
+    {
+      "id": "03-visual",
+      "in": 480,
+      "out": 750,
+      "assets": [
+        "headphones.blend",
+        "headphones.glb",
+        "hero.png",
+        "macro.png",
+        "visual-tag.svg",
+        "visual-tag.png"
+      ],
+      "voiceover_ru": "Затем генерирую кадры под ваш продукт."
+    },
+    {
+      "id": "04-studio",
+      "in": 750,
+      "out": 1110,
+      "assets": [
+        "studio-proxy.blend",
+        "studio-proxy.png",
+        "role-idea.svg",
+        "role-idea.png",
+        "role-post.svg",
+        "role-post.png",
+        "cutaway-frames.svg",
+        "cutaway-frames.png",
+        "resolve-tag.svg",
+        "resolve-tag.png",
+        "timeline-proxy.svg",
+        "timeline-proxy.png",
+        "playhead.svg",
+        "playhead.png",
+        "wipe-matte.svg",
+        "wipe-matte.png",
+        "overlay-cues.json"
+      ],
+      "voiceover_ru": "Мой напарник монтирует в DaVinci Resolve и доводит цвет."
+    },
+    {
+      "id": "05-finish",
+      "in": 1110,
+      "out": 1560,
+      "assets": [
+        "grade-labels.svg",
+        "grade-labels.png",
+        "split-marker.svg",
+        "split-marker.png"
+      ],
+      "voiceover_ru": "Вы получаете готовый ролик для рекламы, запуска продукта или соцсетей."
+    },
+    {
+      "id": "06-contact",
+      "in": 1560,
+      "out": 1800,
+      "assets": [
+        "title.svg",
+        "contact-chip.svg",
+        "title.png",
+        "contact-chip.png"
+      ],
+      "voiceover_ru": "Напишите нам. Обсудим ваш проект."
+    }
+  ]
+}

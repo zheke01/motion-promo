@@ -1,0 +1,19 @@
+{
+  "fps": 60,
+  "units": "absolute frames on a 1080x1920 canvas; ranges are end-exclusive",
+  "base_plate": {
+    "in": 750,
+    "out": 1110,
+    "preview": "studio-proxy.png",
+    "replace_with": "studio-take.mp4"
+  },
+  "overlays": [
+    {"in": 750, "out": 762, "asset": "wipe-matte.png", "use": "luma matte over the incoming studio plate"},
+    {"in": 762, "out": 905, "asset": "role-idea.png", "anchor": "left presenter"},
+    {"in": 778, "out": 905, "asset": "role-post.png", "anchor": "right presenter"},
+    {"in": 905, "out": 990, "asset": "cutaway-frames.png", "content": ["../03-visual/hero.png", "../03-visual/macro.png"], "content_rects_xywh": [[70, 436, 940, 415], [70, 893, 940, 415]]},
+    {"in": 990, "out": 1110, "asset": "resolve-tag.png", "layer": "label"},
+    {"in": 990, "out": 1110, "asset": "timeline-proxy.png", "replace_with": "resolve-capture.mp4", "capture_rect_xywh": [92, 588, 896, 726]},
+    {"in": 1005, "out": 1110, "asset": "playhead.png", "use": "translate horizontally within the timeline"}
+  ]
+}
